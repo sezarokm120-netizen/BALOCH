@@ -8,109 +8,188 @@
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#080808;color:white;
- font-family:Arial,sans-serif;
+ margin:0;background:#090909;color:white;
+ font-family:Arial,sans-serif
 }
 header{
- padding:22px;background:#111;
- border-bottom:2px solid #e00025;
- display:flex;justify-content:space-between;
- align-items:center;
+ height:70px;background:#151515;
+ display:flex;align-items:center;
+ justify-content:space-between;padding:15px;
+ border-bottom:1px solid #333
 }
-.logo{font-size:27px;font-weight:bold;color:#f00030}
-.logo span{color:white}
+.logo{color:#ed1238;font-size:23px;font-weight:bold}
+button{cursor:pointer}
+.back{
+ background:#292929;color:white;border:0;
+ padding:10px 14px;border-radius:10px
+}
+#list{display:block}
+#conversation{display:none}
 .search{padding:15px}
 .search input{
- width:100%;padding:14px;border:1px solid #333;
- border-radius:14px;background:#191919;color:white;
- font-size:16px;
+ width:100%;padding:14px;border-radius:12px;
+ background:#191919;border:1px solid #333;
+ color:white;font-size:16px
 }
-.tabs{display:flex;gap:10px;padding:0 15px}
-.tabs button{
- flex:1;background:#202020;color:white;
- border:0;padding:12px;border-radius:12px;
-}
-.tabs button.active{background:#d9002b}
 .chat{
- display:flex;align-items:center;gap:13px;
- padding:17px;border-bottom:1px solid #222;
- cursor:pointer;
+ display:flex;align-items:center;gap:12px;
+ padding:17px;border-bottom:1px solid #242424;
+ cursor:pointer
 }
 .avatar{
- width:49px;height:49px;border-radius:50%;
- background:#b00028;display:grid;place-items:center;
- font-size:20px;font-weight:bold;
+ width:48px;height:48px;border-radius:50%;
+ background:#b4002b;display:grid;
+ place-items:center;font-size:20px
 }
 .info{flex:1}
-.info strong{font-size:16px}
-.info p{color:#999;margin:7px 0 0;font-size:13px}
-.time{color:#888;font-size:11px}
-.bottom{
- position:fixed;bottom:0;left:0;right:0;
- background:#111;border-top:1px solid #333;
- display:flex;justify-content:space-around;
- padding:17px 5px;
+.info p{color:#999;font-size:13px;margin:6px 0}
+#chatHeader{display:flex;align-items:center;gap:12px}
+#chatHeader strong{font-size:16px}
+#chatHeader small{display:block;color:#999;margin-top:5px}
+#messages{
+ height:calc(100dvh - 145px);
+ overflow-y:auto;padding:18px 13px;
+ display:flex;flex-direction:column;gap:12px
 }
-.bottom span{color:#ddd;font-size:13px}
+.msg{
+ max-width:80%;padding:12px 15px;
+ border-radius:17px;line-height:1.7;
+ font-size:15px;overflow-wrap:anywhere
+}
+.sent{
+ background:#a9002a;align-self:flex-start;
+ border-bottom-left-radius:4px
+}
+.received{
+ background:#262626;align-self:flex-end;
+ border-bottom-right-radius:4px
+}
+#composer{
+ position:fixed;bottom:0;left:0;right:0;
+ display:flex;gap:9px;padding:12px;
+ background:#151515;border-top:1px solid #333
+}
+#messageInput{
+ flex:1;min-width:0;background:#252525;
+ border:1px solid #444;color:white;
+ padding:13px;border-radius:25px;font-size:15px
+}
+#send{
+ background:#df1238;color:white;border:0;
+ border-radius:50%;width:48px;height:48px;
+ font-size:20px
+}
+.empty{color:#777;text-align:center;padding:35px}
 </style>
 </head>
 <body>
+
 <header>
- <div class="logo">BALOCH <span>✈</span></div>
- <div>⚙️</div>
+ <div class="logo">BALOCH ✈</div>
+ <span>پیام‌رسان جهانی</span>
 </header>
 
-<div class="search">
- <input id="search" placeholder="جستجوی گفتگوها...">
-</div>
-
-<div class="tabs">
- <button class="active">همه</button>
- <button>خوانده‌نشده</button>
- <button>گروه‌ها</button>
-</div>
-
-<div id="chats">
- <div class="chat">
-  <div class="avatar">B</div>
-  <div class="info">
-   <strong>پشتیبانی BALOCH</strong>
-   <p>به پیام‌رسان بلوچ خوش آمدید ❤️</p>
-  </div>
-  <div class="time">امروز</div>
+<section id="list">
+ <div class="search">
+  <input id="search" placeholder="جستجوی گفتگو...">
  </div>
- <div class="chat">
-  <div class="avatar">🌍</div>
-  <div class="info">
-   <strong>جامعه جهانی</strong>
-   <p>ارتباط بدون مرز</p>
+ <div id="chatList">
+  <div class="chat" onclick="openChat('پشتیبانی BALOCH','B')">
+   <div class="avatar">B</div>
+   <div class="info">
+    <strong>پشتیبانی BALOCH</strong>
+    <p>به بلوچ خوش آمدید ❤️</p>
+   </div>
   </div>
-  <div class="time">۱۲:۳۰</div>
- </div>
- <div class="chat">
-  <div class="avatar">✦</div>
-  <div class="info">
-   <strong>دوستان من</strong>
-   <p>گفتگوهای شما اینجا نمایش داده می‌شود</p>
+  <div class="chat" onclick="openChat('دوستان من','👥')">
+   <div class="avatar">👥</div>
+   <div class="info">
+    <strong>دوستان من</strong>
+    <p>شروع یک گفت‌وگوی تازه</p>
+   </div>
   </div>
-  <div class="time">دیروز</div>
+  <div class="chat" onclick="openChat('جامعه جهانی','🌍')">
+   <div class="avatar">🌍</div>
+   <div class="info">
+    <strong>جامعه جهانی</strong>
+    <p>ارتباط بدون مرز</p>
+   </div>
+  </div>
  </div>
-</div>
+</section>
 
-<nav class="bottom">
- <span>💬 گفتگوها</span>
- <span>👥 مخاطبان</span>
- <span>⚙️ تنظیمات</span>
-</nav>
+<section id="conversation">
+ <header id="chatHeader">
+  <button class="back" onclick="goBack()">برگشت</button>
+  <div class="avatar" id="chatAvatar">B</div>
+  <div>
+   <strong id="chatName">گفتگو</strong>
+   <small>گفتگوی آزمایشی</small>
+  </div>
+ </header>
+ <div id="messages"></div>
+ <div id="composer">
+  <input id="messageInput" placeholder="پیام خود را بنویسید...">
+  <button id="send" onclick="sendMessage()">➤</button>
+ </div>
+</section>
 
 <script>
-document.getElementById('search').addEventListener('input',function(){
+let currentChat="";
+const history={};
+
+function openChat(name,avatar){
+ currentChat=name;
+ document.getElementById("list").style.display="none";
+ document.getElementById("conversation").style.display="block";
+ document.getElementById("chatName").textContent=name;
+ document.getElementById("chatAvatar").textContent=avatar;
+ showMessages();
+}
+
+function goBack(){
+ document.getElementById("conversation").style.display="none";
+ document.getElementById("list").style.display="block";
+}
+
+function showMessages(){
+ const area=document.getElementById("messages");
+ area.innerHTML="";
+ const items=history[currentChat]||[];
+ if(items.length===0){
+  area.innerHTML='<div class="empty">هنوز پیامی وجود ندارد.<br>اولین پیام را بفرستید ❤️</div>';
+ }
+ items.forEach(item=>{
+  const div=document.createElement("div");
+  div.className="msg "+item.type;
+  div.textContent=item.text;
+  area.appendChild(div);
+ });
+ area.scrollTop=area.scrollHeight;
+}
+
+function sendMessage(){
+ const input=document.getElementById("messageInput");
+ const text=input.value.trim();
+ if(!text)return;
+ if(!history[currentChat])history[currentChat]=[];
+ history[currentChat].push({text:text,type:"sent"});
+ input.value="";
+ showMessages();
+}
+
+document.getElementById("messageInput")
+.addEventListener("keydown",e=>{
+ if(e.key==="Enter")sendMessage();
+});
+
+document.getElementById("search")
+.addEventListener("input",function(){
  const q=this.value.toLowerCase();
- document.querySelectorAll('.chat').forEach(chat=>{
-  chat.style.display=chat.innerText.toLowerCase().includes(q)?'flex':'none';
+ document.querySelectorAll(".chat").forEach(chat=>{
+  chat.style.display=chat.innerText.toLowerCase().includes(q)?"flex":"none";
  });
 });
 </script>
 </body>
 </html>
-
