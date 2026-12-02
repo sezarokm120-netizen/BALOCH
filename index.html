@@ -168,15 +168,31 @@ function showMessages(){
  area.scrollTop=area.scrollHeight;
 }
 
-function sendMessage(){
- const input=document.getElementById("messageInput");
- const text=input.value.trim();
- if(!text)return;
- if(!history[currentChat])history[currentChat]=[];
- history[currentChat].push({text:text,type:"sent"});
- input.value="";
+
+async function sendMessage(){
+ const input = document.getElementById("messageInput");
+ const text = input.value.trim();
+
+ if(!text) return;
+
+ if(!history[currentChat]) history[currentChat] = [];
+
+ history[currentChat].push({
+   text: text,
+   type: "sent"
+ });
+
+ input.value = "";
  showMessages();
+
+ try {
+   await window.sendBalochMessage(text, "user-1");
+ } catch(error) {
+   console.error("Firebase error:", error);
+   alert("ارسال به Firebase ناموفق بود");
+ }
 }
+ 
 
 document.getElementById("messageInput")
 .addEventListener("keydown",e=>{
