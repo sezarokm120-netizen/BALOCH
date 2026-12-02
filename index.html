@@ -1,21 +1,116 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BALOCH Messenger</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BALOCH Messenger</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080808;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:22px;background:#111;
+ border-bottom:2px solid #e00025;
+ display:flex;justify-content:space-between;
+ align-items:center;
+}
+.logo{font-size:27px;font-weight:bold;color:#f00030}
+.logo span{color:white}
+.search{padding:15px}
+.search input{
+ width:100%;padding:14px;border:1px solid #333;
+ border-radius:14px;background:#191919;color:white;
+ font-size:16px;
+}
+.tabs{display:flex;gap:10px;padding:0 15px}
+.tabs button{
+ flex:1;background:#202020;color:white;
+ border:0;padding:12px;border-radius:12px;
+}
+.tabs button.active{background:#d9002b}
+.chat{
+ display:flex;align-items:center;gap:13px;
+ padding:17px;border-bottom:1px solid #222;
+ cursor:pointer;
+}
+.avatar{
+ width:49px;height:49px;border-radius:50%;
+ background:#b00028;display:grid;place-items:center;
+ font-size:20px;font-weight:bold;
+}
+.info{flex:1}
+.info strong{font-size:16px}
+.info p{color:#999;margin:7px 0 0;font-size:13px}
+.time{color:#888;font-size:11px}
+.bottom{
+ position:fixed;bottom:0;left:0;right:0;
+ background:#111;border-top:1px solid #333;
+ display:flex;justify-content:space-around;
+ padding:17px 5px;
+}
+.bottom span{color:#ddd;font-size:13px}
+</style>
 </head>
 <body>
-  <header>
-    <h1>BALOCH</h1>
-    <p>پیام‌رسان جهانی بلوچ</p>
-  </header>
+<header>
+ <div class="logo">BALOCH <span>✈</span></div>
+ <div>⚙️</div>
+</header>
 
-  <main>
-    <h2>به BALOCH خوش آمدید</h2>
-    <p>ارتباط بدون مرز، به زبان همه مردم جهان</p>
-    <button>شروع گفتگو</button>
-  </main>
+<div class="search">
+ <input id="search" placeholder="جستجوی گفتگوها...">
+</div>
+
+<div class="tabs">
+ <button class="active">همه</button>
+ <button>خوانده‌نشده</button>
+ <button>گروه‌ها</button>
+</div>
+
+<div id="chats">
+ <div class="chat">
+  <div class="avatar">B</div>
+  <div class="info">
+   <strong>پشتیبانی BALOCH</strong>
+   <p>به پیام‌رسان بلوچ خوش آمدید ❤️</p>
+  </div>
+  <div class="time">امروز</div>
+ </div>
+ <div class="chat">
+  <div class="avatar">🌍</div>
+  <div class="info">
+   <strong>جامعه جهانی</strong>
+   <p>ارتباط بدون مرز</p>
+  </div>
+  <div class="time">۱۲:۳۰</div>
+ </div>
+ <div class="chat">
+  <div class="avatar">✦</div>
+  <div class="info">
+   <strong>دوستان من</strong>
+   <p>گفتگوهای شما اینجا نمایش داده می‌شود</p>
+  </div>
+  <div class="time">دیروز</div>
+ </div>
+</div>
+
+<nav class="bottom">
+ <span>💬 گفتگوها</span>
+ <span>👥 مخاطبان</span>
+ <span>⚙️ تنظیمات</span>
+</nav>
+
+<script>
+document.getElementById('search').addEventListener('input',function(){
+ const q=this.value.toLowerCase();
+ document.querySelectorAll('.chat').forEach(chat=>{
+  chat.style.display=chat.innerText.toLowerCase().includes(q)?'flex':'none';
+ });
+});
+</script>
 </body>
 </html>
+
