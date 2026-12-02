@@ -234,9 +234,20 @@ document.getElementById("search")
 
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
+
 window.listenBalochMessages(function(messages) {
-  console.log("پیام‌های دریافتی BALOCH:", messages);
+  if (!history[currentChat]) {
+    history[currentChat] = [];
+  }
+
+  history[currentChat] = messages.map(item => ({
+    text: item.text,
+    type: item.senderId === "user-1" ? "sent" : "received"
+  }));
+
+  showMessages();
 });
+ 
   // ارسال پیام به پایگاه داده
   window.sendBalochMessage = async function(text, senderId) {
     if (!text.trim()) return;
