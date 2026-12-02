@@ -234,7 +234,9 @@ document.getElementById("search")
 
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
-
+window.listenBalochMessages(function(messages) {
+  console.log("پیام‌های دریافتی BALOCH:", messages);
+});
   // ارسال پیام به پایگاه داده
   window.sendBalochMessage = async function(text, senderId) {
     if (!text.trim()) return;
