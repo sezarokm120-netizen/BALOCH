@@ -1,0 +1,35 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #080808;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+header {
+  background: #151515;
+  padding: 25px;
+  border-bottom: 2px solid #e00025;
+}
+
+h1 {
+  color: #e00025;
+  font-size: 35px;
+}
+
+main {
+  padding: 30px 15px;
+}
+
+button {
+  background: #e00025;
+  color: white;
+  border: none;
+  padding: 14px 30px;
+  border-radius: 12px;
+  font-size: 18px;
+}
