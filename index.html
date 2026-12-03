@@ -278,7 +278,23 @@ const auth = getAuth(app);
 
     showMessages();
   });
+let confirmationResult;
 
+window.setupPhoneLogin = async function() {
+  const verifier = new RecaptchaVerifier(auth, "recaptcha-container", {});
+  confirmationResult = await signInWithPhoneNumber(
+    auth,
+    document.getElementById("phoneNumber").value,
+    verifier
+  );
+  alert("کد پیامکی ارسال شد");
+};
+
+window.verifyPhoneCode = async function() {
+  const code = document.getElementById("smsCode").value;
+  await confirmationResult.confirm(code);
+  alert("ورود موفق بود!");
+};
   window.firebaseReady = true;
   console.log("BALOCH Firebase آماده است");
 </script>
