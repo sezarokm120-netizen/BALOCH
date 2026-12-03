@@ -282,4 +282,12 @@ const auth = getAuth(app);
   window.firebaseReady = true;
   console.log("BALOCH Firebase آماده است");
 </script>
- 
+ <div id="phoneLogin" style="padding:20px;text-align:center;background:#111;color:white;">
+  <h2>ورود به BALOCH</h2>
+  <input id="phoneNumber" type="tel" placeholder="+989123456789">
+  <button id="sendCode">دریافت کد پیامکی</button>
+  <div id="recaptcha-container"></div>
+  <input id="smsCode" type="text" placeholder="کد پیامکی">
+  <button id="verifyCode">تأیید کد</button>
+  <p id="loginStatus"></p>
+ </div>
