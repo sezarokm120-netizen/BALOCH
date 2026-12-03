@@ -189,11 +189,10 @@ async function sendMessage(){
    await window.sendBalochMessage(text, "user-1");
  } catch(error) {
    console.error("Firebase error:", error);
-   alert("ارسال به Firebase ناموفق بود");
+  alert("خطا: " + error.code + " - " + error.message);
  }
 }
  
-
 document.getElementById("messageInput")
 .addEventListener("keydown",e=>{
  if(e.key==="Enter")sendMessage();
