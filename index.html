@@ -247,6 +247,7 @@ window.listenBalochMessages(function(messages) {
   showMessages();
 });
  console.log("BALOCH: تابع ارسال آماده شد");
+ console.log("BALOCH: Firebase function loaded");
   // ارسال پیام به پایگاه داده
   window.sendBalochMessage = async function(text, senderId) {
     if (!text.trim()) return;
