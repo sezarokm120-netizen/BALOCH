@@ -280,7 +280,8 @@ const auth = getAuth(app);
   });
 let confirmationResult;
 
-window.setupPhoneLogin = async function() {
+ window.setupPhoneLogin = async function() {
+  alert("تابع ورود اجرا شد");
   const verifier = new RecaptchaVerifier(auth, "recaptcha-container", {});
   await verifier.render();
  confirmationResult = await signInWithPhoneNumber(
