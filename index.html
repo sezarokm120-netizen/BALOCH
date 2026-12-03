@@ -281,6 +281,7 @@ const auth = getAuth(app);
 let confirmationResult;
 
  window.setupPhoneLogin = async function() {
+  try {
   alert("تابع ورود اجرا شد");
   const verifier = new RecaptchaVerifier(auth, "recaptcha-container", {});
   await verifier.render();
