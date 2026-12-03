@@ -282,7 +282,8 @@ let confirmationResult;
 
 window.setupPhoneLogin = async function() {
   const verifier = new RecaptchaVerifier(auth, "recaptcha-container", {});
-  confirmationResult = await signInWithPhoneNumber(
+  await verifier.render();
+ confirmationResult = await signInWithPhoneNumber(
     auth,
     document.getElementById("phoneNumber").value,
     verifier
