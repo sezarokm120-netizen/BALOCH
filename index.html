@@ -290,6 +290,9 @@ alert("reCAPTCHA آماده شد");
     auth,
     document.getElementById("phoneNumber").value,
     verifier
+  } catch (error) {
+    alert("خطا: " + error.code + " - " + error.message);
+  }
   );
   alert("کد پیامکی ارسال شد");
 };
