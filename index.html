@@ -207,6 +207,7 @@ document.getElementById("search")
 });
 </script>
 
+
 <script type="module">
   import { initializeApp }
     from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
@@ -234,21 +235,7 @@ document.getElementById("search")
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
 
-window.listenBalochMessages(function(messages) {
-  if (!history[currentChat]) {
-    history[currentChat] = [];
-  }
-
-  history[currentChat] = messages.map(item => ({
-    text: item.text,
-    type: item.senderId === "user-1" ? "sent" : "received"
-  }));
-
-  showMessages();
-});
- console.log("BALOCH: تابع ارسال آماده شد");
- console.log("BALOCH: Firebase function loaded");
-  // ارسال پیام به پایگاه داده
+  // ارسال پیام
   window.sendBalochMessage = async function(text, senderId) {
     if (!text.trim()) return;
 
@@ -273,9 +260,22 @@ window.listenBalochMessages(function(messages) {
       })));
     });
   };
-window.firebaseReady
+
+  // شروع دریافت پیام‌ها پس از تعریف توابع
+  window.listenBalochMessages(function(messages) {
+    if (!history[currentChat]) {
+      history[currentChat] = [];
+    }
+
+    history[currentChat] = messages.map(item => ({
+      text: item.text,
+      type: item.senderId === "user-1" ? "sent" : "received"
+    }));
+
+    showMessages();
+  });
+
+  window.firebaseReady = true;
   console.log("BALOCH Firebase آماده است");
 </script>
  
-</body>
-</html>
